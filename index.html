@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sunu-Idées – Boîte à idées collaborative</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark mb-4">
+  <div class="container">
+    <span class="navbar-brand fw-bold fs-4">
+      <i class="bi bi-lightbulb-fill me-2"></i>Sunu<span>-Idées</span>
+    </span>
+    <span class="text-white-50 small">Boîte à idées collaborative </span>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="row g-4">
+
+    <!-- A GAUCHE : Formulaire -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+          <i class="bi bi-plus-circle me-2"></i>Soumettre une idée
+        </div>
+        <div class="card-body">
+          <div id="form-alerte" class="alert alert-danger d-none" role="alert"></div>
+
+          <div class="mb-3">
+            <label for="input-titre" class="form-label fw-semibold">Titre de l'idée <span class="text-danger">*</span></label>
+            <input type="text" id="input-titre" class="form-control" placeholder="Ex : Atelier Git hebdomadaire" maxlength="80"/>
+          </div>
+
+          <div class="mb-3">
+            <label for="input-categorie" class="form-label fw-semibold">Catégorie <span class="text-danger">*</span></label>
+            <select id="input-categorie" class="form-select">
+              <option value="">-- Choisir une catégorie --</option>
+              <option value="Pédagogie"> Pédagogie</option>
+              <option value="Événement"> Événement</option>
+              <option value="Vie de campus"> Vie de campus</option>
+              <option value="Amélioration technique"> Amélioration technique</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="input-description" class="form-label fw-semibold">Description <span class="text-danger">*</span></label>
+            <textarea id="input-description" class="form-control" rows="4" placeholder="Décrivez votre idée en quelques lignes..." maxlength="500"></textarea>
+          </div>
+
+          <button id="btn-soumettre" class="btn btn-warning w-100 fw-bold">
+            <i class="bi bi-send me-1"></i>Publier l'idée
+          </button>
+        </div>
+      </div>
+
+      <!-- Compteur -->
+      <div class="card shadow-sm mt-3 text-center">
+        <div class="card-body py-2">
+          <span class="text-muted small">Total des idées : </span>
+          <span id="compteur" class="fw-bold fs-5 text-warning">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- A DROITE : Mur d'idées -->
+    <div class="col-lg-8">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0"><i class="bi bi-kanban me-2"></i>Mur des idées</h5>
+        <input type="text" id="input-recherche" class="form-control w-50" placeholder=" Rechercher..."/>
+      </div>
+
+      <div id="mur-idees" class="row g-3">
+        <!-- Les cartes sont injectées ici -->
+      </div>
+
+      <div id="empty-state" class="text-center empty-state mt-5 d-none">
+        <i class="bi bi-inbox fs-1"></i>
+        <p class="mt-2">Aucune idée pour le moment. Soyez le premier à contribuer !</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ÉDITION -->
+<div class="modal fade" id="modalEdit" tabindex="-1" aria-labelledby="modalEditLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title" id="modalEditLabel"><i class="bi bi-pencil-square me-2"></i>Modifier l'idée</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id"/>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Titre</label>
+          <input type="text" id="edit-titre" class="form-control" maxlength="80"/>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Description</label>
+          <textarea id="edit-description" class="form-control" rows="4" maxlength="500"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button id="btn-sauvegarder" class="btn btn-warning fw-bold">
+          <i class="bi bi-save me-1"></i>Enregistrer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="index.js"></script>
+</body>
+</html>

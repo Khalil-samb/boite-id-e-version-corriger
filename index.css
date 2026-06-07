@@ -1,0 +1,16 @@
+body { background-color: #f0f4f8; }
+    .navbar-brand span { color: #f39c12; }
+    .card-idea { border-left: 5px solid #ccc; transition: transform 0.2s; }
+    .card-idea:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .badge-cat { font-size: 0.75rem; }
+    /* Couleurs par catégorie */
+    .cat-pedagogie    { border-left-color: #3498db; }
+    .cat-evenement    { border-left-color: #e74c3c; }
+    .cat-campus       { border-left-color: #2ecc71; }
+    .cat-technique    { border-left-color: #9b59b6; }
+    .bg-pedagogie  { background-color: #3498db; }
+    .bg-evenement  { background-color: #e74c3c; }
+    .bg-campus     { background-color: #2ecc71; }
+    .bg-technique  { background-color: #9b59b6; }
+    #mur-idees { min-height: 200px; }
+    .empty-state { color: #aaa; }
